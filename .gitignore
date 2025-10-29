@@ -1,0 +1,192 @@
+# Enterprise Dropshipping Automation - Git Ignore
+# ================================================
+
+# Environment Variables & Secrets
+.env
+.env.local
+.env.development
+.env.test
+.env.production
+.env.staging
+*.env
+.env.*
+
+# API Keys & Credentials
+config/credentials.json
+config/secrets.json
+**/credentials.json
+**/secrets.json
+**/.env
+**/.env.*
+
+# Node.js Dependencies
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+lerna-debug.log*
+.pnpm-debug.log*
+
+# Runtime & Cache Files
+.npm
+.eslintcache
+.stylelintcache
+*.tsbuildinfo
+.cache/
+.parcel-cache/
+
+# Build Outputs
+dist/
+build/
+out/
+.next/
+.nuxt/
+.vuepress/dist/
+.temp/
+.cache/
+
+# Logs & Debug
+logs/
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pids
+*.pid
+*.seed
+*.pid.lock
+.grunt/
+lib-cov/
+coverage/
+.nyc_output/
+
+# Runtime Data
+data/
+!data/.gitkeep
+backups/
+!backups/.gitkeep
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+env/
+venv/
+ENV/
+env.bak/
+venv.bak/
+.venv/
+.conda/
+*.egg-info/
+dist/
+build/
+.pytest_cache/
+.coverage
+htmlcov/
+.tox/
+.mypy_cache/
+.dmypy.json
+dmypy.json
+
+# ML Models & Data
+models/*.pkl
+models/*.h5
+models/*.pt
+models/*.pth
+data/raw/
+data/processed/
+data/external/
+!data/.gitkeep
+!models/.gitkeep
+
+# Docker
+.dockerignore
+docker-compose.override.yml
+.docker/
+
+# IDE & Editor Files
+.vscode/settings.json
+.vscode/launch.json
+.vscode/extensions.json
+.idea/
+*.swp
+*.swo
+*~
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Thumbs.db
+
+# OS Files
+*.tmp
+*.temp
+.tmp/
+.temp/
+
+# Browser Automation
+screenshots/
+downloads/
+chromedriver*
+geckodriver*
+.browser-data/
+user-data-dir/
+
+# Captcha Solving
+captcha-cache/
+solved-captchas/
+
+# SSL Certificates
+*.pem
+*.key
+*.crt
+*.p12
+*.pfx
+
+# Backup Files
+*.backup
+*.bak
+*.old
+*~
+
+# Temporary Files
+tmp/
+temp/
+.tmp/
+.temp/
+
+# Reports & Analytics
+reports/generated/
+analytics/exports/
+!reports/.gitkeep
+!analytics/.gitkeep
+
+# Testing
+test-results/
+.coverage
+coverage/
+.nyc_output/
+
+# Terraform (if used for infrastructure)
+*.tfstate
+*.tfstate.*
+.terraform/
+.terraform.lock.hcl
+
+# Kubernetes Secrets
+**/secrets.yaml
+**/secrets.yml
+k8s/secrets/
+
+# Local Development
+.local/
+local.json
+local.config.js
+
+# Monitoring & Metrics
+prometheus-data/
+grafana-data/

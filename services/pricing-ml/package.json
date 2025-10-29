@@ -1,0 +1,23 @@
+{
+  "name": "pricing-ml",
+  "version": "1.0.0",
+  "description": "Machine learning-powered dynamic pricing engine for dropshipping automation",
+  "main": "src/main.py",
+  "scripts": {
+    "dev": "python src/main.py",
+    "start": "python src/main.py",
+    "test": "python -m pytest tests/",
+    "install": "pip install -r requirements.txt"
+  },
+  "keywords": [
+    "machine-learning",
+    "pricing",
+    "dropshipping",
+    "automation",
+    "python"
+  ],
+  "engines": {
+    "node": ">=16.0.0",
+    "python": ">=3.8.0"
+  }
+}

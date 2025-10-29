@@ -1,0 +1,51 @@
+{
+  "name": "listing-orchestrator",
+  "version": "1.0.0",
+  "description": "AI-powered listing orchestrator that converts AliExpress products to optimized platform listings",
+  "main": "src/index.js",
+  "scripts": {
+    "start": "node src/index.js",
+    "dev": "nodemon src/index.js",
+    "test": "jest",
+    "lint": "eslint src/"
+  },
+  "dependencies": {
+    "axios": "^1.6.0",
+    "cheerio": "^1.0.0-rc.12",
+    "compromise": "^14.10.0",
+    "cors": "^2.8.5",
+    "dotenv": "^16.3.1",
+    "express": "^4.18.2",
+    "helmet": "^7.1.0",
+    "jimp": "^0.22.10",
+    "joi": "^17.11.0",
+    "multer": "^1.4.5-lts.1",
+    "natural": "^6.8.0",
+    "node-cron": "^3.0.3",
+    "openai": "^4.20.0",
+    "puppeteer-extra": "^3.3.6",
+    "puppeteer-extra-plugin-stealth": "^2.11.2",
+    "rate-limiter-flexible": "^8.1.0",
+    "sharp": "^0.32.6",
+    "uuid": "^9.0.1",
+    "winston": "^3.11.0"
+  },
+  "devDependencies": {
+    "eslint": "^8.52.0",
+    "jest": "^29.7.0",
+    "nodemon": "^3.0.1"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "keywords": [
+    "listing",
+    "orchestrator",
+    "ai",
+    "dropshipping",
+    "daraz",
+    "automation"
+  ],
+  "author": "Dropshipping Automation Team",
+  "license": "MIT"
+}

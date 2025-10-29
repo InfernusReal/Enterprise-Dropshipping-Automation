@@ -1,0 +1,489 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🎯 Manual Product Selection - Dropshipping Automation</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.1);
+            overflow: hidden;
+        }
+        
+        .header {
+            background: linear-gradient(135deg, #ff6b6b, #ee5a52);
+            color: white;
+            padding: 30px;
+            text-align: center;
+        }
+        
+        .header h1 {
+            font-size: 2.5em;
+            margin-bottom: 10px;
+        }
+        
+        .header p {
+            opacity: 0.9;
+            font-size: 1.1em;
+        }
+        
+        .form-container {
+            padding: 40px;
+        }
+        
+        .form-group {
+            margin-bottom: 25px;
+        }
+        
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: #333;
+        }
+        
+        input, select, textarea {
+            width: 100%;
+            padding: 15px;
+            border: 2px solid #e1e5e9;
+            border-radius: 10px;
+            font-size: 16px;
+            transition: border-color 0.3s ease;
+        }
+        
+        input:focus, select:focus, textarea:focus {
+            outline: none;
+            border-color: #667eea;
+            box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+        }
+        
+        .button-group {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+            margin-top: 30px;
+        }
+        
+        button {
+            padding: 15px 25px;
+            border: none;
+            border-radius: 10px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: transform 0.2s ease;
+        }
+        
+        button:hover {
+            transform: translateY(-2px);
+        }
+        
+        .btn-primary {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+        }
+        
+        .btn-secondary {
+            background: linear-gradient(135deg, #f093fb, #f5576c);
+            color: white;
+        }
+        
+        .results {
+            margin-top: 30px;
+            padding: 20px;
+            background: #f8f9fa;
+            border-radius: 10px;
+            display: none;
+        }
+        
+        .success {
+            color: #28a745;
+            background: #d4edda;
+            border: 1px solid #c3e6cb;
+        }
+        
+        .error {
+            color: #dc3545;
+            background: #f8d7da;
+            border: 1px solid #f5c6cb;
+        }
+        
+        .batch-container {
+            margin-top: 30px;
+            padding: 25px;
+            background: #f1f3f4;
+            border-radius: 15px;
+        }
+        
+        .product-row {
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr auto;
+            gap: 15px;
+            align-items: center;
+            margin-bottom: 15px;
+            padding: 15px;
+            background: white;
+            border-radius: 10px;
+        }
+        
+        .remove-btn {
+            background: #ff4757;
+            color: white;
+            border: none;
+            border-radius: 50%;
+            width: 30px;
+            height: 30px;
+            cursor: pointer;
+            font-size: 14px;
+        }
+        
+        .add-row-btn {
+            background: #2ed573;
+            color: white;
+            padding: 10px 20px;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            margin-bottom: 20px;
+        }
+        
+        .loading {
+            display: inline-block;
+            width: 20px;
+            height: 20px;
+            border: 3px solid #f3f3f3;
+            border-top: 3px solid #667eea;
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+        }
+        
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🎯 Manual Product Selection</h1>
+            <p>Choose specific AliExpress products to add to your automated dropshipping pipeline</p>
+        </div>
+        
+        <div class="form-container">
+            <!-- Single Product Form -->
+            <form id="singleProductForm">
+                <h3 style="margin-bottom: 20px; color: #333;">📦 Add Single Product</h3>
+                
+                <div class="form-group">
+                    <label for="aliexpressUrl">AliExpress Product URL *</label>
+                    <input 
+                        type="url" 
+                        id="aliexpressUrl" 
+                        name="aliexpressUrl" 
+                        placeholder="https://www.aliexpress.com/item/1234567890.html"
+                        required
+                    >
+                </div>
+                
+                <div class="form-group">
+                    <label for="targetMargin">Target Profit Margin (%) *</label>
+                    <input 
+                        type="number" 
+                        id="targetMargin" 
+                        name="targetMargin" 
+                        value="80" 
+                        min="20" 
+                        max="300"
+                        placeholder="80"
+                    >
+                    <small style="color: #666;">Recommended: 60-120% for good profits</small>
+                </div>
+                
+                <div class="form-group">
+                    <label for="category">Product Category</label>
+                    <select id="category" name="category">
+                        <option value="electronics">Electronics</option>
+                        <option value="fashion">Fashion & Accessories</option>
+                        <option value="home">Home & Garden</option>
+                        <option value="beauty">Beauty & Health</option>
+                        <option value="sports">Sports & Outdoors</option>
+                        <option value="automotive">Automotive</option>
+                        <option value="toys">Toys & Games</option>
+                        <option value="general">General</option>
+                    </select>
+                </div>
+                
+                <div class="form-group">
+                    <label for="priority">Processing Priority</label>
+                    <select id="priority" name="priority">
+                        <option value="high">🔥 High (Process immediately)</option>
+                        <option value="medium" selected>⚡ Medium (Process within 1 hour)</option>
+                        <option value="low">📅 Low (Process when queue is clear)</option>
+                    </select>
+                </div>
+                
+                <div class="form-group">
+                    <label for="notes">Notes (Optional)</label>
+                    <textarea 
+                        id="notes" 
+                        name="notes" 
+                        rows="3" 
+                        placeholder="Any special notes about this product..."
+                    ></textarea>
+                </div>
+                
+                <div class="button-group">
+                    <button type="submit" class="btn-primary">
+                        🚀 Add Product
+                    </button>
+                    <button type="button" class="btn-secondary" onclick="showBatchForm()">
+                        📦 Switch to Batch Mode
+                    </button>
+                </div>
+            </form>
+            
+            <!-- Batch Product Form -->
+            <div id="batchForm" style="display: none;">
+                <h3 style="margin-bottom: 20px; color: #333;">📦 Batch Product Addition</h3>
+                <p style="margin-bottom: 20px; color: #666;">Add multiple products at once (up to 20)</p>
+                
+                <button type="button" class="add-row-btn" onclick="addProductRow()">+ Add Product Row</button>
+                
+                <div id="productRows">
+                    <!-- Product rows will be added here -->
+                </div>
+                
+                <div class="button-group">
+                    <button type="button" class="btn-primary" onclick="submitBatch()">
+                        🚀 Add All Products
+                    </button>
+                    <button type="button" class="btn-secondary" onclick="showSingleForm()">
+                        📦 Switch to Single Mode
+                    </button>
+                </div>
+            </div>
+            
+            <!-- Results Display -->
+            <div id="results" class="results">
+                <!-- Results will be displayed here -->
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // API Base URL - Update this to match your server
+        const API_BASE = 'http://localhost:9001';
+        
+        // Single Product Form Handler
+        document.getElementById('singleProductForm').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            
+            const formData = new FormData(e.target);
+            const productData = {
+                aliexpressUrl: formData.get('aliexpressUrl'),
+                targetMargin: parseInt(formData.get('targetMargin')),
+                category: formData.get('category'),
+                priority: formData.get('priority'),
+                notes: formData.get('notes')
+            };
+            
+            await submitProduct(productData);
+        });
+        
+        // Submit single product
+        async function submitProduct(productData) {
+            const resultsDiv = document.getElementById('results');
+            resultsDiv.style.display = 'block';
+            resultsDiv.className = 'results';
+            resultsDiv.innerHTML = '<div class="loading"></div> Processing product...';
+            
+            try {
+                const response = await fetch(`${API_BASE}/products/add-manual`, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify(productData)
+                });
+                
+                const result = await response.json();
+                
+                if (result.success) {
+                    resultsDiv.className = 'results success';
+                    resultsDiv.innerHTML = `
+                        <h4>✅ Product Added Successfully!</h4>
+                        <p><strong>Job ID:</strong> ${result.jobId}</p>
+                        <p><strong>URL:</strong> ${result.product.url}</p>
+                        <p><strong>Target Margin:</strong> ${result.product.targetMargin}%</p>
+                        <p><strong>Estimated Processing:</strong> ${result.estimatedProcessingTime}</p>
+                        <div style="margin-top: 15px;">
+                            <strong>Next Steps:</strong>
+                            <ol style="margin-left: 20px; margin-top: 5px;">
+                                ${result.nextSteps.map(step => `<li>${step}</li>`).join('')}
+                            </ol>
+                        </div>
+                    `;
+                    
+                    // Clear the form
+                    document.getElementById('singleProductForm').reset();
+                    document.getElementById('targetMargin').value = '80';
+                } else {
+                    throw new Error(result.error);
+                }
+                
+            } catch (error) {
+                resultsDiv.className = 'results error';
+                resultsDiv.innerHTML = `
+                    <h4>❌ Error Adding Product</h4>
+                    <p>${error.message}</p>
+                    <p>Please check the URL and try again.</p>
+                `;
+            }
+        }
+        
+        // Batch form functionality
+        let productRowCount = 0;
+        
+        function showBatchForm() {
+            document.getElementById('singleProductForm').style.display = 'none';
+            document.getElementById('batchForm').style.display = 'block';
+            if (productRowCount === 0) {
+                addProductRow();
+                addProductRow();
+            }
+        }
+        
+        function showSingleForm() {
+            document.getElementById('batchForm').style.display = 'none';
+            document.getElementById('singleProductForm').style.display = 'block';
+        }
+        
+        function addProductRow() {
+            if (productRowCount >= 20) {
+                alert('Maximum 20 products allowed in batch mode');
+                return;
+            }
+            
+            const rowsContainer = document.getElementById('productRows');
+            const rowId = `row_${productRowCount++}`;
+            
+            const row = document.createElement('div');
+            row.className = 'product-row';
+            row.id = rowId;
+            row.innerHTML = `
+                <input type="url" placeholder="AliExpress URL" class="batch-url" required>
+                <input type="number" value="80" min="20" max="300" class="batch-margin" placeholder="Margin %">
+                <select class="batch-category">
+                    <option value="electronics">Electronics</option>
+                    <option value="fashion">Fashion</option>
+                    <option value="home">Home & Garden</option>
+                    <option value="beauty">Beauty</option>
+                    <option value="sports">Sports</option>
+                    <option value="general">General</option>
+                </select>
+                <button type="button" class="remove-btn" onclick="removeProductRow('${rowId}')">×</button>
+            `;
+            
+            rowsContainer.appendChild(row);
+        }
+        
+        function removeProductRow(rowId) {
+            const row = document.getElementById(rowId);
+            if (row) {
+                row.remove();
+                productRowCount--;
+            }
+        }
+        
+        async function submitBatch() {
+            const rows = document.querySelectorAll('.product-row');
+            const products = [];
+            
+            for (const row of rows) {
+                const url = row.querySelector('.batch-url').value;
+                const margin = row.querySelector('.batch-margin').value;
+                const category = row.querySelector('.batch-category').value;
+                
+                if (url) {
+                    products.push({
+                        aliexpressUrl: url,
+                        targetMargin: parseInt(margin),
+                        category: category,
+                        priority: 'medium'
+                    });
+                }
+            }
+            
+            if (products.length === 0) {
+                alert('Please add at least one product URL');
+                return;
+            }
+            
+            const resultsDiv = document.getElementById('results');
+            resultsDiv.style.display = 'block';
+            resultsDiv.className = 'results';
+            resultsDiv.innerHTML = '<div class="loading"></div> Processing batch...';
+            
+            try {
+                const response = await fetch(`${API_BASE}/products/add-batch`, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify({ products })
+                });
+                
+                const result = await response.json();
+                
+                if (result.success) {
+                    resultsDiv.className = 'results success';
+                    resultsDiv.innerHTML = `
+                        <h4>✅ Batch Processing Started!</h4>
+                        <p><strong>Total Products:</strong> ${result.summary.total}</p>
+                        <p><strong>Successfully Queued:</strong> ${result.summary.queued}</p>
+                        <p><strong>Failed:</strong> ${result.summary.failed}</p>
+                        <p><strong>Estimated Processing:</strong> ${result.estimatedProcessingTime}</p>
+                        <p>${result.message}</p>
+                    `;
+                    
+                    // Clear batch form
+                    document.getElementById('productRows').innerHTML = '';
+                    productRowCount = 0;
+                } else {
+                    throw new Error(result.error);
+                }
+                
+            } catch (error) {
+                resultsDiv.className = 'results error';
+                resultsDiv.innerHTML = `
+                    <h4>❌ Batch Processing Error</h4>
+                    <p>${error.message}</p>
+                `;
+            }
+        }
+        
+        // Initialize with one product row
+        window.addEventListener('load', () => {
+            // Form is ready
+        });
+    </script>
+</body>
+</html>

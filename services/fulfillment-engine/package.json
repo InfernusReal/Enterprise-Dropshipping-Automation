@@ -1,0 +1,60 @@
+{
+  "name": "fulfillment-engine",
+  "version": "1.0.0",
+  "description": "Automated fulfillment engine for dropshipping orders - handles AliExpress purchasing and order tracking",
+  "main": "src/index.js",
+  "scripts": {
+    "start": "node src/index.js",
+    "dev": "nodemon src/index.js",
+    "test": "jest",
+    "test:coverage": "jest --coverage",
+    "lint": "eslint src/",
+    "format": "prettier --write src/"
+  },
+  "keywords": [
+    "fulfillment",
+    "dropshipping",
+    "aliexpress",
+    "automation",
+    "microservice",
+    "puppeteer"
+  ],
+  "author": "AutomatingDropshipping",
+  "license": "MIT",
+  "dependencies": {
+    "express": "^4.18.2",
+    "puppeteer": "^21.6.1",
+    "puppeteer-extra": "^3.3.6",
+    "puppeteer-extra-plugin-stealth": "^2.11.2",
+    "puppeteer-extra-plugin-adblocker": "^2.13.6",
+    "winston": "^3.11.0",
+    "moment": "^2.29.4",
+    "cheerio": "^1.0.0-rc.12",
+    "node-cron": "^3.0.3",
+    "crypto": "^1.0.1",
+    "cors": "^2.8.5",
+    "helmet": "^7.1.0",
+    "express-rate-limit": "^7.1.5",
+    "express-validator": "^7.0.1",
+    "axios": "^1.6.2",
+    "form-data": "^4.0.0",
+    "tough-cookie": "^4.1.3",
+    "user-agents": "^1.1.174",
+    "proxy-agent": "^6.3.1"
+  },
+  "devDependencies": {
+    "nodemon": "^3.0.2",
+    "jest": "^29.7.0",
+    "eslint": "^8.55.0",
+    "prettier": "^3.1.1",
+    "supertest": "^6.3.3"
+  },
+  "engines": {
+    "node": ">=16.0.0"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/your-username/automating-dropshipping.git",
+    "directory": "services/fulfillment-engine"
+  }
+}
